@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int main () {
+
+    /*READ A FIlE*/
+
+    FILE *pfFile = fopen("input.txt", "r");// To read a file that is not in this directory, you can specify the path like this, remind to use double backslashes: "C:\\Users\\Username\\Documents\\input.txt" or "/home/username/Documents/input.txt"
+    char buffer [1024]= {0}; //General purpouse size of bits 1024
+
+    if (pfFile == NULL) {
+
+        printf("Error opening file\n");
+        return 1;
+    }
+
+    while (fgets(buffer, sizeof(buffer), pfFile) != NULL) { 
+
+        printf("%s\n", buffer);
+
+
+    }
+
+    fclose(pfFile);
+
+
+
+
+
+
+    return 0;
+}
